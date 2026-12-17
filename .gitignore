@@ -1,0 +1,17 @@
+# Backend (Maven / Spring Boot)
+backend/target/
+*.class
+*.log
+
+# Frontend (Node / pnpm)
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

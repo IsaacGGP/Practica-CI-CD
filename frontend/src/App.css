@@ -1,0 +1,47 @@
+/* ============================================================
+   Estilos del componente App (estructura principal)
+   ============================================================ */
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.app__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.app__title {
+  margin-bottom: 0.25rem;
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.app__subtitle {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+.app__main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Tarjeta reutilizable para mostrar contenido */
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
