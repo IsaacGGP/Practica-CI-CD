@@ -22,13 +22,25 @@ pnpm lint       # Ejecuta el linter (oxlint)
 ```text
 src/
 ├── main.jsx                       # Punto de entrada de React
-├── App.jsx                        # Componente raiz
-├── App.css                        # Estilos de App
-├── index.css                      # Estilos globales y variables de color
-└── services/
-    ├── apiClient.js               # Cliente HTTP centralizado (fetch + manejo de errores)
-    └── videojuegosService.js      # Funciones CRUD contra /api/videojuegos
+├── App.jsx / App.css              # Componente raiz y estilos del layout
+├── index.css                      # Estilos globales, variables y botones
+├── components/
+│   ├── EstadoMensaje.jsx/.css     # Estados de carga, error y lista vacia
+│   └── VideojuegoTable.jsx/.css   # Tabla presentacional del listado
+├── hooks/
+│   └── useVideojuegos.js          # Carga de datos y estados de la peticion
+├── services/
+│   ├── apiClient.js               # Cliente HTTP centralizado (fetch + ApiError)
+│   └── videojuegosService.js      # Funciones CRUD contra /api/videojuegos
+└── utils/
+    └── formato.js                 # Formato de precios y fechas
 ```
+
+## Funcionalidad actual
+
+- Listado de videojuegos consumiendo `GET /api/videojuegos`.
+- Estados de carga, error (con reintento) y lista vacia.
+- Botones de editar/eliminar deshabilitados, listos para implementarse.
 
 ## Proxy hacia el backend
 

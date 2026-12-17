@@ -124,11 +124,23 @@ Disponible en `http://localhost:5173`. Las peticiones a `/api` se redirigen al b
 frontend/src/
 ├── main.jsx                       # Punto de entrada
 ├── App.jsx / App.css              # Componente raiz y sus estilos
-├── index.css                      # Estilos globales
-└── services/
-    ├── apiClient.js               # Cliente HTTP centralizado
-    └── videojuegosService.js      # Funciones CRUD contra /api/videojuegos
+├── index.css                      # Estilos globales y botones
+├── components/
+│   ├── EstadoMensaje.jsx/.css     # Estados de carga, error y lista vacia
+│   └── VideojuegoTable.jsx/.css   # Tabla del listado
+├── hooks/
+│   └── useVideojuegos.js          # Carga de datos y estados
+├── services/
+│   ├── apiClient.js               # Cliente HTTP centralizado
+│   └── videojuegosService.js      # Funciones CRUD contra /api/videojuegos
+└── utils/
+    └── formato.js                 # Formato de precios y fechas
 ```
+
+### Funcionalidad actual
+
+- Listado de videojuegos (`GET /api/videojuegos`).
+- Estados de carga, error (con reintento) y lista vacia.
 
 ## Pipeline CI/CD
 

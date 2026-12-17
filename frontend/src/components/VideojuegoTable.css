@@ -1,0 +1,74 @@
+/* Tabla de videojuegos */
+
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla thead th {
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabla tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.tabla tbody tr:hover {
+  background-color: rgba(129, 140, 248, 0.06);
+}
+
+.tabla__titulo {
+  font-weight: 600;
+}
+
+.tabla__numero {
+  text-align: right;
+}
+
+.tabla__acciones {
+  text-align: right;
+}
+
+.tabla__acciones .boton + .boton {
+  margin-left: 0.5rem;
+}
+
+/* Badge de stock */
+.badge {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.badge--disponible {
+  background-color: rgba(52, 211, 153, 0.15);
+  color: var(--color-success);
+}
+
+.badge--agotado {
+  background-color: rgba(248, 113, 113, 0.15);
+  color: var(--color-danger);
+}

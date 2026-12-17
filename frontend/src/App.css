@@ -42,6 +42,19 @@
   font-size: 1.25rem;
 }
 
+/* Cabecera de la tarjeta: titulo a la izquierda, acciones a la derecha */
+.card__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card__cabecera h2 {
+  margin-bottom: 0;
+}
+
 .card p:last-child {
   margin-bottom: 0;
 }

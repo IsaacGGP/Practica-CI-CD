@@ -1,13 +1,17 @@
+import EstadoMensaje from './components/EstadoMensaje'
+import VideojuegoTable from './components/VideojuegoTable'
+import { useVideojuegos } from './hooks/useVideojuegos'
 import './App.css'
 
 /**
  * Componente raiz de la aplicacion.
  *
- * Por ahora solo muestra la estructura visual base (cabecera + contenido).
- * Las pantallas del CRUD (listado, formulario, detalle) se agregaran en
- * los siguientes pasos.
+ * Obtiene la lista de videojuegos con el hook useVideojuegos y decide
+ * que mostrar segun el estado: cargando, error, lista vacia o tabla.
  */
 function App() {
+  const { videojuegos, cargando, error, recargar } = useVideojuegos()
+
   return (
     <div className="app">
       <header className="app__header">
@@ -17,12 +21,41 @@ function App() {
 
       <main className="app__main">
         <section className="card">
-          <h2>Frontend listo</h2>
-          <p>
-            La base del frontend esta configurada. El servicio para consumir la
-            API de videojuegos ya esta disponible en{' '}
-            <code>src/services/videojuegosService.js</code>.
-          </p>
+          <div className="card__cabecera">
+            <h2>Videojuegos</h2>
+            <button
+              type="button"
+              className="boton boton--secundario"
+              onClick={recargar}
+              disabled={cargando}
+            >
+              {cargando ? 'Cargando...' : 'Recargar'}
+            </button>
+          </div>
+
+          {/* Renderizado condicional segun el estado de la peticion */}
+          {cargando && (
+            <EstadoMensaje tipo="cargando" mensaje="Cargando videojuegos..." />
+          )}
+
+          {!cargando && error && (
+            <EstadoMensaje
+              tipo="error"
+              mensaje={error}
+              onReintentar={recargar}
+            />
+          )}
+
+          {!cargando && !error && videojuegos.length === 0 && (
+            <EstadoMensaje
+              tipo="vacio"
+              mensaje="Todavia no hay videojuegos registrados."
+            />
+          )}
+
+          {!cargando && !error && videojuegos.length > 0 && (
+            <VideojuegoTable videojuegos={videojuegos} />
+          )}
         </section>
       </main>
     </div>
