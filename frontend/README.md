@@ -25,7 +25,10 @@ src/
 ├── App.jsx / App.css              # Componente raiz y estilos del layout
 ├── index.css                      # Estilos globales, variables y botones
 ├── components/
+│   ├── ConfirmarEliminacion.jsx/.css # Modal de confirmacion al eliminar
 │   ├── EstadoMensaje.jsx/.css     # Estados de carga, error y lista vacia
+│   ├── Notificacion.jsx/.css      # Aviso de operacion exitosa
+│   ├── VideojuegoForm.jsx/.css    # Formulario de crear/editar
 │   └── VideojuegoTable.jsx/.css   # Tabla presentacional del listado
 ├── hooks/
 │   └── useVideojuegos.js          # Carga de datos y estados de la peticion
@@ -40,7 +43,10 @@ src/
 
 - Listado de videojuegos consumiendo `GET /api/videojuegos`.
 - Estados de carga, error (con reintento) y lista vacia.
-- Botones de editar/eliminar deshabilitados, listos para implementarse.
+- Formulario reutilizado para crear (`POST`) y editar (`PUT`), con validacion
+  en cliente y errores por campo devueltos por el backend.
+- Eliminacion (`DELETE`) con modal de confirmacion y manejo de errores.
+- Notificacion de exito al guardar/eliminar y recarga automatica del listado.
 
 ## Proxy hacia el backend
 

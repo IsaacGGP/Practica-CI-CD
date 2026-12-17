@@ -126,7 +126,10 @@ frontend/src/
 ├── App.jsx / App.css              # Componente raiz y sus estilos
 ├── index.css                      # Estilos globales y botones
 ├── components/
+│   ├── ConfirmarEliminacion.jsx/.css # Modal de confirmacion
 │   ├── EstadoMensaje.jsx/.css     # Estados de carga, error y lista vacia
+│   ├── Notificacion.jsx/.css      # Aviso de operacion exitosa
+│   ├── VideojuegoForm.jsx/.css    # Formulario de crear/editar
 │   └── VideojuegoTable.jsx/.css   # Tabla del listado
 ├── hooks/
 │   └── useVideojuegos.js          # Carga de datos y estados
@@ -141,6 +144,9 @@ frontend/src/
 
 - Listado de videojuegos (`GET /api/videojuegos`).
 - Estados de carga, error (con reintento) y lista vacia.
+- Formulario para crear (`POST`) y editar (`PUT`) con validaciones.
+- Eliminacion (`DELETE`) con modal de confirmacion.
+- Notificacion de exito al guardar/eliminar y recarga automatica del listado.
 
 ## Pipeline CI/CD
 

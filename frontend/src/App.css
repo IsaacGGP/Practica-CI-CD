@@ -55,6 +55,12 @@
   margin-bottom: 0;
 }
 
+.card__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .card p:last-child {
   margin-bottom: 0;
 }
